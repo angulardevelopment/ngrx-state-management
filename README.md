@@ -20,7 +20,212 @@ I'm Sam, and I'm passionate about product engineering and web development. I cre
 
 
 ### About the app
+ngrx-state-management
+├── README.md
+├── angular.json
+├── karma.conf.js
+├── package-lock.json
+├── package.json
+├── src
+│   ├── app
+│   │   ├── api-call
+│   │   │   ├── api-call.component.html
+│   │   │   ├── api-call.component.scss
+│   │   │   ├── api-call.component.spec.ts
+│   │   │   ├── api-call.component.ts
+│   │   │   ├── mock_api.service.ts
+│   │   │   └── store
+│   │   │       ├── action.ts
+│   │   │       ├── effects.ts
+│   │   │       ├── reducer.ts
+│   │   │       └── selector.ts
+│   │   ├── app-routing.module.ts
+│   │   ├── app.component.html
+│   │   ├── app.component.scss
+│   │   ├── app.component.spec.ts
+│   │   ├── app.component.ts
+│   │   ├── app.module.ts
+│   │   ├── basic
+│   │   │   ├── basic.component.html
+│   │   │   ├── basic.component.scss
+│   │   │   ├── basic.component.spec.ts
+│   │   │   ├── basic.component.ts
+│   │   │   ├── counter.action.ts
+│   │   │   └── counter.reducer.ts
+│   │   ├── component-store-alternative
+│   │   │   ├── people-table-store.ts
+│   │   │   └── servicewithsubject
+│   │   │       ├── servicewithsubject.component.css
+│   │   │       ├── servicewithsubject.component.html
+│   │   │       └── servicewithsubject.component.ts
+│   │   ├── counter
+│   │   │   ├── counter.action.ts
+│   │   │   ├── counter.component.html
+│   │   │   ├── counter.component.scss
+│   │   │   ├── counter.component.spec.ts
+│   │   │   ├── counter.component.ts
+│   │   │   └── counter.reducer.ts
+│   │   ├── customer
+│   │   │   ├── customer
+│   │   │   │   ├── customer.component.html
+│   │   │   │   ├── customer.component.scss
+│   │   │   │   ├── customer.component.spec.ts
+│   │   │   │   └── customer.component.ts
+│   │   │   ├── customer-add
+│   │   │   │   ├── customer-add.component.css
+│   │   │   │   ├── customer-add.component.html
+│   │   │   │   ├── customer-add.component.spec.ts
+│   │   │   │   └── customer-add.component.ts
+│   │   │   ├── customer-view
+│   │   │   │   ├── customer-view.component.css
+│   │   │   │   ├── customer-view.component.html
+│   │   │   │   ├── customer-view.component.spec.ts
+│   │   │   │   └── customer-view.component.ts
+│   │   │   ├── customer.module.ts
+│   │   │   ├── models
+│   │   │   │   ├── customer.spec.ts
+│   │   │   │   └── customer.ts
+│   │   │   └── store
+│   │   │       ├── action
+│   │   │       │   ├── customer.actions.spec.ts
+│   │   │       │   └── customer.actions.ts
+│   │   │       ├── reducer
+│   │   │       │   ├── customer.reducer.spec.ts
+│   │   │       │   └── customer.reducer.ts
+│   │   │       └── selector
+│   │   │           ├── customer.selectors.spec.ts
+│   │   │           └── customer.selectors.ts
+│   │   └── product
+│   │       ├── Selector.ts
+│   │       ├── action.ts
+│   │       ├── home
+│   │       │   ├── home.component.html
+│   │       │   ├── home.component.scss
+│   │       │   ├── home.component.spec.ts
+│   │       │   └── home.component.ts
+│   │       ├── models
+│   │       │   ├── AppState.ts
+│   │       │   └── FavoriteProduct.ts
+│   │       ├── reducer.ts
+│   │       ├── storage.service.spec.ts
+│   │       └── storage.service.ts
+│   ├── assets
+│   │   └── Untitled Diagram.drawio
+│   ├── environments
+│   │   ├── environment.prod.ts
+│   │   └── environment.ts
+│   ├── favicon.ico
+│   ├── index.html
+│   ├── main.ts
+│   ├── polyfills.ts
+│   ├── styles.scss
+│   └── test.ts
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.spec.json
+└── tslint.json
 
+---
+
+## 🏗️ Project Architecture & Breakdown
+
+### 1. Components (9 Total)
+
+| # | Component | Path | Standalone | Role & Responsibilities |
+|---|---|---|---|---|
+| 1 | **`AppComponent`** | `src/app/app.component.ts` | Yes | Root shell component (`<app-root>`). Reads `this.router.config` in `ngAfterViewInit()` to dynamically render navigation links for all routes alongside `<router-outlet>`. |
+| 2 | **`ApiCallComponent`** | `src/app/api-call/api-call.component.ts` | Yes | Demonstrates NgRx with side effects (`@ngrx/effects`). Dispatches `ApiGetMockData`, `ApiGetMockDataWithError`, and `setJSONData`, and displays `data$` and `error$` from the `rootState` store slice. |
+| 3 | **`BasicComponent`** | `src/app/basic/basic.component.ts` | Yes | Basic NgRx counter demo. Selects the `count` state slice and dispatches `increment`, `decrement`, and `reset` actions. |
+| 4 | **`CounterComponent`** | `src/app/counter/counter.component.ts` | Yes | Counter feature component with its own counter actions and reducer, interacting with the `count` store slice. |
+| 5 | **`HomeComponent`** | `src/app/product/home/home.component.ts` | Yes | Product favorites demo using Angular Material (`MatIcon`, `MatBadgeModule`). Dispatches `add` to add a product to the `favorite` state slice and displays the favorite count badge. |
+| 6 | **`CustomerComponent`** | `src/app/customer/customer/customer.component.ts` | Yes | Container component for the Customer feature. Embeds `<app-customer-view>` and `<app-customer-add>`. |
+| 7 | **`CustomerViewComponent`** | `src/app/customer/customer-view/customer-view.component.ts` | Yes | Child component of `CustomerComponent`. Selects the customer list via `selectCustomers` from the `customer` feature state and renders a numbered list. |
+| 8 | **`CustomerAddComponent`** | `src/app/customer/customer-add/customer-add.component.ts` | Yes | Child component of `CustomerComponent`. Reads customer name input and dispatches the `addCustomer` action. |
+| 9 | **`ServicewithsubjectComponent`** | `src/app/component-store-alternative/servicewithsubject/servicewithsubject.component.ts` | No | Skeleton component for demonstrating `@ngrx/component-store` with `UserTableStore`. |
+
+### 2. Services & Injectable Stores (4 Total)
+
+1. **`MockApiService`** (`src/app/api-call/mock_api.service.ts`) — `@Injectable({ providedIn: 'root' })`
+   * Simulates async API calls using RxJS `of()` and `delay(1000)`: `getDataFromId(id)` returns mock data after 1 second, and `getApiError()` throws `'A random error'` after 1 second.
+2. **`StorageService<T>`** (`src/app/product/storage.service.ts`) — `@Injectable({ providedIn: 'root' })`
+   * Generic storage service injected into `HomeComponent`.
+3. **`RootEffects`** (`src/app/api-call/store/effects.ts`) — `@Injectable()`
+   * NgRx Effects class that listens for `ApiGetMockData` and `setJSONData` actions, executes HTTP requests using `HttpClient`, and dispatches result actions (`ApiSuccess`, `setJSONData`).
+4. **`UserTableStore`** (`src/app/component-store-alternative/people-table-store.ts`)
+   * Extends `ComponentStore<PeopleTableState>` from `@ngrx/component-store` to manage local `peopleList` state.
+
+### 3. Routes (6 Configured Routes)
+
+Defined in `src/app/app-routing.module.ts`:
+
+| Route Path | Target Component | How It Is Used |
+|---|---|---|
+| `/ApiCallComponent` | `ApiCallComponent` | Routed directly via `<router-outlet>` |
+| `/BasicComponent` | `BasicComponent` | Routed directly via `<router-outlet>` |
+| `/HomeComponent` | `HomeComponent` | Routed directly via `<router-outlet>` |
+| `/CustomerComponent` | `CustomerComponent` | Routed directly via `<router-outlet>` (renders `CustomerViewComponent` & `CustomerAddComponent` as child components) |
+| `/ServicewithsubjectComponent` | `ServicewithsubjectComponent` | Routed directly via `<router-outlet>` |
+| `/CounterComponent` | `CounterComponent` | Routed directly via `<router-outlet>` |
+
+* **6 of 9 components** are routed directly.
+* **1 component** (`AppComponent`) is the root bootstrap shell that dynamically renders links to all 6 routes.
+* **2 components** (`CustomerViewComponent` and `CustomerAddComponent`) are used directly as child elements inside `CustomerComponent`.
+
+### 4. Component, Store & Service Connections
+
+```mermaid
+flowchart TD
+    main["main.ts<br/>bootstrapApplication(AppComponent)"] --> App["AppComponent"]
+    
+    subgraph Routing ["AppRoutingModule (6 Routes)"]
+        R1["/ApiCallComponent"] --> ApiCall["ApiCallComponent"]
+        R2["/BasicComponent"] --> Basic["BasicComponent"]
+        R3["/CounterComponent"] --> Counter["CounterComponent"]
+        R4["/HomeComponent"] --> Home["HomeComponent"]
+        R5["/CustomerComponent"] --> Customer["CustomerComponent"]
+        R6["/ServicewithsubjectComponent"] --> SWS["ServicewithsubjectComponent"]
+    end
+
+    App -. "RouterOutlet" .-> Routing
+
+    Customer --> CustView["CustomerViewComponent"]
+    Customer --> CustAdd["CustomerAddComponent"]
+
+    ApiCall -- "rootState slice" --> Store[("NgRx Store")]
+    Store -- "triggers" --> Effects["RootEffects"]
+    Effects -- "HttpClient GET" --> JSONPlaceholder["jsonplaceholder.typicode.com"]
+    Effects -. "injects" .-> MockApi["MockApiService"]
+
+    Basic -- "count slice" --> Store
+    Counter -- "count slice" --> Store
+    Home -- "favorite slice" --> Store
+    Home --> Storage["StorageService"]
+    CustAdd -- "dispatches addCustomer" --> Store
+    CustView -- "selects customer slice" --> Store
+    SWS -. "ComponentStore" .-> CompStore["UserTableStore"]
+```
+
+### 5. APIs Used
+
+All HTTP calls are handled in `src/app/api-call/store/effects.ts` via Angular's `HttpClient`:
+1. **`GET https://jsonplaceholder.typicode.com/posts/1`** — Triggered by `ApiGetMockData` in `getMockDataEffect$`, returning a single mock post and dispatching `ApiSuccess`.
+2. **`GET https://jsonplaceholder.typicode.com/posts`** — Triggered by `setJSONData` in `getUserProfile$`, returning a list of mock posts.
+3. **In-Memory Mock API (`MockApiService`)** — Uses RxJS `of()` and `delay(1000)` to simulate 1-second responses (`getDataFromId`) and errors (`getApiError`).
+
+### 6. Packages Used & Version Status
+
+| Package | Version | Purpose | Latest Status |
+|---|---|---|---|
+| `@angular/core`, `@angular/common`, `@angular/router`, `@angular/forms`, `@angular/platform-browser`, `@angular/animations` | `~22.1.0` | Core Angular framework & platform packages | **Latest** (v22.1) |
+| `@angular/material`, `@angular/cdk` | `^22.1.0` | Material Design UI components (`MatIcon`, `MatBadge`) | **Latest** (v22.1) |
+| `@ngrx/store` | `^21.1.1` | Global Redux-style state management | Latest v21 release |
+| `@ngrx/effects` | `^21.1.1` | Side-effect management for NgRx Store | Latest v21 release |
+| `@ngrx/store-devtools` | `^21.1.1` | Redux DevTools integration for debugging state | Latest v21 release |
+| `@ngrx/component-store` | `21.1.1` | Local reactive component state management | Latest v21 release |
+| `rxjs` | `~7.8.2` | Reactive streams and operators | **Latest** (v7.8.2) |
+| `zone.js` | `~0.16.2` | Angular change detection execution context | **Latest** (v0.16.2) |
+| `tslib` | `^2.8.1` | TypeScript runtime library helpers | **Latest** (v2.8.1) |
+| `typescript` (dev) | `~6.0.3` | TypeScript compiler | **Latest** (v6.0.3) |
 
 ---
 

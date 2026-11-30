@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { createEffect, Actions, ofType } from '@ngrx/effects';
 
 
@@ -19,10 +19,11 @@ export class RootEffects {
   occurs on the same effect you can change mergeMap to other operators
   */
 
+  private actions$ = inject(Actions);
+  private http = inject(HttpClient);
+  private mockApi = inject(MockApiService);
 
-
-
-  constructor(private actions$: Actions, private http: HttpClient, private mockApi: MockApiService) { }
+  constructor() { }
 
       // directly calling the effect
       public getMockDataEffect$ = createEffect(
